@@ -1,0 +1,105 @@
+{
+  "config": {
+    "abort": {
+      "already_configured": "Deze seriële poort is al ingesteld."
+    },
+    "error": {
+      "cannot_connect": "Kan de seriële poort niet openen of de matrix antwoordt niet.",
+      "unknown": "Onverwachte fout, zie het logboek."
+    },
+    "step": {
+      "user": {
+        "title": "ATEN-matrix (RS-232)",
+        "description": "Kies de seriële poort waarop de matrix is aangesloten (19200 baud, 8N1).",
+        "data": {
+          "device": "Seriële poort",
+          "model": "Model"
+        },
+        "data_description": {
+          "device": "USB-RS232-adapter of ESPHome-seriële proxy.",
+          "model": "Bepaalt het aantal in- en uitgangen."
+        }
+      }
+    }
+  },
+  "options": {
+    "error": {
+      "empty_name": "Elke ingang heeft een naam nodig.",
+      "duplicate_name": "Namen moeten uniek zijn.",
+      "reserved_name": "'off' is gereserveerd voor 'uitgang uit'."
+    },
+    "step": {
+      "init": {
+        "title": "Namen van de ingangen",
+        "description": "Deze namen worden de keuzes per uitgang. Automations die een oude naam gebruiken, moet je aanpassen.",
+        "data": {
+          "input_1": "Naam ingang 1",
+          "input_2": "Naam ingang 2",
+          "input_3": "Naam ingang 3",
+          "input_4": "Naam ingang 4",
+          "input_5": "Naam ingang 5",
+          "input_6": "Naam ingang 6",
+          "input_7": "Naam ingang 7",
+          "input_8": "Naam ingang 8"
+        }
+      }
+    }
+  },
+  "selector": {
+    "model": {
+      "options": {
+        "vm0404": "VM0404 / VM0404H / VM0404HA (4×4)",
+        "vm0808": "VM0808 / VM0808H / VM0808HA (8×8)"
+      }
+    }
+  },
+  "entity": {
+    "select": {
+      "output": {
+        "name": "Uitgang {number}",
+        "state": {
+          "off": "Uit"
+        }
+      }
+    }
+  },
+  "exceptions": {
+    "cannot_connect": {
+      "message": "Kan niet verbinden met de matrix op {port}"
+    },
+    "command_rejected": {
+      "message": "De matrix weigerde het commando: {error}"
+    },
+    "communication_error": {
+      "message": "Communicatiefout met de matrix: {error}"
+    },
+    "invalid_option": {
+      "message": "Onbekende keuze: {option}"
+    },
+    "invalid_command": {
+      "message": "Ongeldig commando: {error}"
+    },
+    "entry_not_found": {
+      "message": "Geen ATEN-matrix met ID {entry_id}"
+    },
+    "entry_not_loaded": {
+      "message": "{title} is niet geladen"
+    }
+  },
+  "services": {
+    "send_command": {
+      "name": "Commando sturen",
+      "description": "Stuurt een ruw RS-232-commando naar de matrix en geeft het antwoord terug.",
+      "fields": {
+        "config_entry_id": {
+          "name": "Matrix",
+          "description": "De matrix die het commando krijgt."
+        },
+        "command": {
+          "name": "Commando",
+          "description": "Bijv. 'read' of 'sw i02 o01'. CR/LF wordt automatisch toegevoegd."
+        }
+      }
+    }
+  }
+}

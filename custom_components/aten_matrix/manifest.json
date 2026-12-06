@@ -1,0 +1,13 @@
+{
+  "domain": "aten_matrix",
+  "name": "ATEN Matrix (RS-232)",
+  "codeowners": ["@michael-hermsen"],
+  "config_flow": true,
+  "dependencies": ["usb"],
+  "documentation": "https://github.com/michael-hermsen/ha-aten-matrix",
+  "integration_type": "device",
+  "iot_class": "local_push",
+  "issue_tracker": "https://github.com/michael-hermsen/ha-aten-matrix/issues",
+  "requirements": [],
+  "version": "0.1.0"
+}

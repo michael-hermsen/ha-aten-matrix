@@ -1,0 +1,17 @@
+{
+  "entity": {
+    "select": {
+      "output": {
+        "default": "mdi:video-input-hdmi",
+        "state": {
+          "off": "mdi:television-off"
+        }
+      }
+    }
+  },
+  "services": {
+    "send_command": {
+      "service": "mdi:console-line"
+    }
+  }
+}

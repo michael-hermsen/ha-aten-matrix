@@ -1,0 +1,105 @@
+{
+  "config": {
+    "abort": {
+      "already_configured": "This serial port is already configured."
+    },
+    "error": {
+      "cannot_connect": "Could not open the serial port or talk to the matrix.",
+      "unknown": "Unexpected error, see the log."
+    },
+    "step": {
+      "user": {
+        "title": "ATEN matrix (RS-232)",
+        "description": "Select the serial port the matrix is connected to (19200 baud, 8N1).",
+        "data": {
+          "device": "Serial port",
+          "model": "Model"
+        },
+        "data_description": {
+          "device": "USB-to-RS232 adapter or ESPHome serial proxy.",
+          "model": "Determines the number of inputs and outputs."
+        }
+      }
+    }
+  },
+  "options": {
+    "error": {
+      "empty_name": "Every input needs a name.",
+      "duplicate_name": "Names must be unique.",
+      "reserved_name": "'off' is reserved for a switched-off output."
+    },
+    "step": {
+      "init": {
+        "title": "Input names",
+        "description": "These names become the options of every output. Update automations that use an old name.",
+        "data": {
+          "input_1": "Name of input 1",
+          "input_2": "Name of input 2",
+          "input_3": "Name of input 3",
+          "input_4": "Name of input 4",
+          "input_5": "Name of input 5",
+          "input_6": "Name of input 6",
+          "input_7": "Name of input 7",
+          "input_8": "Name of input 8"
+        }
+      }
+    }
+  },
+  "selector": {
+    "model": {
+      "options": {
+        "vm0404": "VM0404 / VM0404H / VM0404HA (4×4)",
+        "vm0808": "VM0808 / VM0808H / VM0808HA (8×8)"
+      }
+    }
+  },
+  "entity": {
+    "select": {
+      "output": {
+        "name": "Output {number}",
+        "state": {
+          "off": "Off"
+        }
+      }
+    }
+  },
+  "exceptions": {
+    "cannot_connect": {
+      "message": "Error connecting to the matrix at {port}"
+    },
+    "command_rejected": {
+      "message": "The matrix rejected the command: {error}"
+    },
+    "communication_error": {
+      "message": "Error communicating with the matrix: {error}"
+    },
+    "invalid_option": {
+      "message": "Unknown option: {option}"
+    },
+    "invalid_command": {
+      "message": "Invalid command: {error}"
+    },
+    "entry_not_found": {
+      "message": "No ATEN matrix with ID {entry_id}"
+    },
+    "entry_not_loaded": {
+      "message": "{title} is not loaded"
+    }
+  },
+  "services": {
+    "send_command": {
+      "name": "Send command",
+      "description": "Sends a raw RS-232 command to the matrix and returns its reply.",
+      "fields": {
+        "config_entry_id": {
+          "name": "Matrix",
+          "description": "The matrix to send the command to."
+        },
+        "command": {
+          "name": "Command",
+          "description": "For example 'read' or 'sw i02 o01'. CR/LF is added automatically."
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,12 @@
+send_command:
+  fields:
+    config_entry_id:
+      required: true
+      selector:
+        config_entry:
+          integration: aten_matrix
+    command:
+      required: true
+      example: "read"
+      selector:
+        text:
