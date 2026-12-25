@@ -25,6 +25,11 @@ ACK_ERROR = "command incorrect"
 # Status lines are reported in slightly different shapes depending on firmware.
 # All patterns are matched case-insensitively against one line at a time.
 _ROUTE_PATTERNS: tuple[re.Pattern[str], ...] = (
+    # "Out01: In03, Out ON , CEC OFF," (VM0404HA firmware V1.1.105 ``read``)
+    re.compile(
+        r"\bout\s*0?(?P<output>\d{1,2})\s*[:=]\s*in\s*0?(?P<input>\d{1,2})\b",
+        re.IGNORECASE,
+    ),
     # "o01 i02", "o 01 i 02", "O01:I02"
     re.compile(
         r"\bo\s*0?(?P<output>\d{1,2})\s*[:,\-]?\s*i\s*0?(?P<input>\d{1,2})\b",
@@ -46,9 +51,14 @@ _ROUTE_PATTERNS: tuple[re.Pattern[str], ...] = (
 _OFF_PATTERNS: tuple[re.Pattern[str], ...] = (
     re.compile(r"\bo\s*0?(?P<output>\d{1,2})\s*[:=]?\s*off\b", re.IGNORECASE),
     re.compile(r"\boutput\s*0?(?P<output>\d{1,2})\s*[:=]?\s*off\b", re.IGNORECASE),
+    # "Out01: In03, Out OFF , CEC OFF," - only the "Out OFF" field, not "CEC OFF"
+    re.compile(
+        r"\bout\s*0?(?P<output>\d{1,2})\s*[:=][^,]*,\s*out\s+off\b", re.IGNORECASE
+    ),
 )
 _FIRMWARE_PATTERN = re.compile(
-    r"\b(?:f/?w|firmware)\b[\s:=]{0,10}(?P<version>[vV]?\d[\w.\-]*)", re.IGNORECASE
+    r"\b(?:f/?w|firmware)(?:\s*version)?\b[\s:=]{0,10}(?P<version>[vV]?\d[\w.\-]*)",
+    re.IGNORECASE,
 )
 
 
