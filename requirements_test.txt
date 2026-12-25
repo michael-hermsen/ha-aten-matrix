@@ -1,3 +1,4 @@
 pytest-homeassistant-custom-component
 aiousbwatcher
 serialx
+habluetooth==7.1.2

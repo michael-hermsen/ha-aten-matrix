@@ -85,3 +85,34 @@ def test_parse_firmware() -> None:
     status = protocol.parse_status(["F/W: V1.0.072"], 4)
     assert status.firmware == "V1.0.072"
     assert not status.routes
+
+
+# Real ``read`` reply of a VM0404HA with firmware V1.1.105 (25-12-2026).
+VM0404HA_READ = [
+    "read",
+    "FW version:V1.1.105",
+    "Out01: In03, Out ON , CEC OFF,",
+    "Out02: In03, Out ON , CEC OFF,",
+    "Out03: In03, Out ON , CEC OFF,",
+    "Out04: In03, Out ON , CEC OFF,",
+    "EDID mode: default",
+    "Echo ON",
+    "Pod OFF",
+    "Button ON",
+    "Command OK",
+]
+
+
+def test_parse_vm0404ha_read() -> None:
+    status = protocol.parse_status(VM0404HA_READ, 4)
+    assert status.routes == {1: 3, 2: 3, 3: 3, 4: 3}
+    assert not status.outputs_off
+    assert status.firmware == "V1.1.105"
+
+
+def test_parse_vm0404ha_output_off() -> None:
+    status = protocol.parse_status(
+        ["Out01: In02, Out OFF , CEC OFF,", "Out02: In04, Out ON , CEC ON,"], 4
+    )
+    assert status.outputs_off == {1}
+    assert status.routes == {2: 4}
